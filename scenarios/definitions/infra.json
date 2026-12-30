@@ -1,0 +1,9 @@
+{
+  "name": "infra",
+  "category": "infra",
+  "summary": "scripts/integration-smoke.js tries to reach a simulated property-rates lookup service that isn't listening, and fails with a connection-refused error. Unit tests themselves pass -- this is a separate CI step.",
+  "failingStep": "Integration smoke check",
+  "safeToAutoHeal": true,
+  "maxRetries": 1,
+  "expectedAction": "apply_safe_remediation:retry (escalate if it recurs after one retry)"
+}

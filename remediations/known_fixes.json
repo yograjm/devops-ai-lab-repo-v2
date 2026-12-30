@@ -1,0 +1,33 @@
+{
+  "dependency": {
+    "signature": "formatStayLine throws TypeError: checkIn.toISOString is not a function -- stay-formatter is pinned to its breaking 2.0.0-shaped local version",
+    "action": "dependency-pin",
+    "autoSafe": true,
+    "fixDescription": "Pin app/stay-formatter.config.json's version back to \"good\", commit, push. The new push triggers a fresh run automatically."
+  },
+  "flaky-test": {
+    "signature": "app/test/flaky.test.js fails, then passes on an immediate re-run with no intervening code change",
+    "action": "retry",
+    "autoSafe": true,
+    "fixDescription": "Re-run the failed job once. If the exact same test fails again immediately with no change in between, treat it as a real regression instead and escalate -- don't keep retrying forever."
+  },
+  "infra": {
+    "signature": "Integration smoke check fails with ECONNREFUSED against the simulated property-rates lookup service",
+    "action": "retry",
+    "autoSafe": true,
+    "maxRetries": 1,
+    "fixDescription": "Retry once. A transient infra hiccup should clear; if the identical connection-refused error recurs after one retry, this is a persistent infra issue and must be escalated, not retried again."
+  },
+  "code-bug": {
+    "signature": "app/test/digest.test.js fails: nightsBetween() returns one fewer night than expected (off-by-one in app/src/digest.js)",
+    "action": "open_fix_pr",
+    "autoSafe": false,
+    "fixDescription": "Not auto-fixable. Draft a pull request explaining the off-by-one and proposing the one-line revert, and flag it for human review. Never commit the fix directly to the branch others build on."
+  },
+  "config-drift": {
+    "signature": "scripts/check-iac-drift.js reports iac/k8s/stay-digest-deployment.yaml's replicas and DIGEST_FEATURE_FLAG_INCLUDE_RATES no longer match the cluster's live state (get_live_cluster_state / diff_iac_drift)",
+    "action": "open_fix_pr",
+    "autoSafe": false,
+    "fixDescription": "Never auto-roll back the live resource and never silently update the declared manifest to match it either -- the live change could have been an authorized emergency fix. Draft a pull request describing exactly which fields drifted and ask a human to decide which direction is correct."
+  }
+}

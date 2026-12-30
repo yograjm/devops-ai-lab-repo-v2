@@ -1,0 +1,45 @@
+# Declared infrastructure for stay-digest-service -- applied for REAL to a
+# minikube cluster in this version (Section 1), unlike v1 where this manifest
+# was never applied to a live cluster. Live state is now whatever
+# `minikube kubectl -- get deployment stay-digest-service -n breezewood -o
+# json` actually returns, not a committed fixture; the IaC drift gate
+# (scripts/check-iac-drift.js) compares the two for real.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stay-digest-service
+  labels:
+    app: stay-digest-service
+    owner: breezewood-platform-team
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stay-digest-service
+  template:
+    metadata:
+      labels:
+        app: stay-digest-service
+    spec:
+      containers:
+        - name: stay-digest-service
+          image: stay-digest-service:lab
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+            requests:
+              cpu: "250m"
+              memory: "128Mi"
+          env:
+            - name: DIGEST_FEATURE_FLAG_INCLUDE_RATES
+              value: "false"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 2
+            periodSeconds: 3

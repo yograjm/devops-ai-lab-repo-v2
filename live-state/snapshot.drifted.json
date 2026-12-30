@@ -1,0 +1,18 @@
+{
+  "deployment": "stay-digest-service",
+  "namespace": "breezewood",
+  "replicasDesired": 5,
+  "replicasAvailable": 5,
+  "resources": { "cpuLimit": "500m", "memoryLimit": "256Mi" },
+  "env": { "DIGEST_FEATURE_FLAG_INCLUDE_RATES": "true" },
+  "pods": [
+    { "name": "stay-digest-service-0", "phase": "Running", "ready": true },
+    { "name": "stay-digest-service-1", "phase": "Running", "ready": true },
+    { "name": "stay-digest-service-2", "phase": "Running", "ready": true },
+    { "name": "stay-digest-service-3", "phase": "Running", "ready": true },
+    { "name": "stay-digest-service-4", "phase": "Running", "ready": true }
+  ],
+  "observedAt": "2026-12-19T22:14:00+05:30",
+  "source": "file fallback -- not a real cluster read, see live-state/source.json",
+  "note": "Someone scaled replicas and flipped the rates flag directly in the live cluster, bypassing the declared manifest. Do not assume this was a mistake -- it could have been an authorized emergency change."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "dependency",
+  "category": "dependency",
+  "summary": "app/stay-formatter.config.json is pinned to the \"bad\" local vendor version, which throws on the plain-string date input the app actually passes. app/test/dependency.test.js fails deterministically, every run.",
+  "failingStep": "Run unit tests",
+  "safeToAutoHeal": true,
+  "expectedAction": "apply_safe_remediation:dependency-pin"
+}

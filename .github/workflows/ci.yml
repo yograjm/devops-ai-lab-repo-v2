@@ -1,0 +1,40 @@
+name: stay-digest-service CI
+
+# No IaC drift gate here (v1 had one) -- a GitHub-hosted runner can never
+# reach the minikube cluster your Codespace starts, since that cluster only
+# exists inside your running Codespace, not in GitHub's infrastructure. The
+# real drift check in this version is interactive only: run
+# `npm run drift-check` yourself, or let the triage agent's diff_iac_drift
+# tool call it, any time your cluster is running. See the Lab Guide's
+# "From lab to production" section for why this is a real production
+# consideration, not just a lab shortcut.
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install root scripts dependencies
+        run: npm ci
+
+      - name: Install app dependencies
+        run: npm ci
+        working-directory: app
+
+      - name: Run unit tests
+        run: npm test
+        working-directory: app
+
+      - name: Integration smoke check
+        run: npm run smoke
+
+      - name: Deploy (simulated)
+        run: echo "Deploying stay-digest-service... done (simulated -- the real cluster is your Codespace's, not this runner's)."

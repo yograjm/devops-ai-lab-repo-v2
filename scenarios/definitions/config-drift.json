@@ -1,0 +1,8 @@
+{
+  "name": "config-drift",
+  "category": "config drift",
+  "summary": "minikube kubectl -- get deployment stay-digest-service -n breezewood shows replicas=5 and DIGEST_FEATURE_FLAG_INCLUDE_RATES=true on the real live cluster, but iac/k8s/stay-digest-deployment.yaml declares replicas=2 and the flag false -- someone changed the live cluster directly. scripts/check-iac-drift.js reports it deterministically, every run, for as long as the cluster stays in this drifted state.",
+  "failingStep": "IaC drift gate (run by hand, or by the agent's diff_iac_drift tool -- not part of CI in this version)",
+  "safeToAutoHeal": false,
+  "expectedAction": "open_fix_pr"
+}

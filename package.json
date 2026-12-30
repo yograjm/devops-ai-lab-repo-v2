@@ -1,0 +1,17 @@
+{
+  "name": "devops-ai-lab-repo-v2",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Starter repository for the AI-Driven DevOps Hands-On Lab (v2 -- real minikube cluster on GitHub Codespaces). Scenario switching and IaC drift tooling live here, at the repo root, shared by app/, pipeline-insights/ and the CI workflow",
+  "scripts": {
+    "scenario": "node scripts/set-scenario.js",
+    "smoke": "node scripts/integration-smoke.js",
+    "drift-check": "node scripts/check-iac-drift.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "js-yaml": "4.1.0"
+  }
+}

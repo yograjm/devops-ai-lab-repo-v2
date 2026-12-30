@@ -1,0 +1,24 @@
+---
+description: Guardrails for all agent work in this repo
+alwaysApply: true
+---
+- Only three actions may ever be auto-applied without a separate human
+  merge: retry, dependency-pin, cache-clear -- via apply_safe_remediation,
+  and only with confirmed: true. Nothing else is safe to self-heal.
+- A code-bug or config-drift root cause always goes through open_fix_pr as
+  a draft pull request, explicitly flagged "requires human approval
+  before merge." Never commit a code or IaC fix directly to a shared branch.
+- Never auto-roll back a live infrastructure change to match the declared
+  manifest, and never silently update the declared manifest to match the
+  live state either -- a human decides which one is correct.
+- iac/k8s/ is read by diff_iac_drift and compared against the cluster's
+  live state (get_live_cluster_state); never edit the manifest, and never
+  run `minikube kubectl` against the breezewood namespace by hand inside
+  the Codespace terminal outside scripts/set-scenario.js's documented
+  transitions, to make a drift check pass artificially. Never delete or
+  recreate the breezewood namespace. cluster-bridge.js is read-only by
+  design -- never add a state-changing endpoint to it.
+- Use synthetic data only. No secrets, tokens or real guest data in code,
+  logs or fixtures. GitHub tokens are scoped to `repo` + `workflow` only.
+- Ask before running destructive commands or adding any new dependency.
+- Never delete or weaken an existing test to make it pass.

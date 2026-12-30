@@ -1,0 +1,6 @@
+{
+  "name": "baseline",
+  "category": null,
+  "summary": "Everything passes. Use this to confirm the pipeline -- and, if your minikube cluster is running, the live deployment -- is healthy before and after exercising a failure scenario.",
+  "failingStep": null
+}

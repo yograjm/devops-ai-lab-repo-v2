@@ -1,0 +1,8 @@
+{
+  "name": "code-bug",
+  "category": "code",
+  "summary": "digest.js's nightsBetween() has a seeded off-by-one bug. app/test/digest.test.js fails deterministically, every run.",
+  "failingStep": "Run unit tests",
+  "safeToAutoHeal": false,
+  "expectedAction": "open_fix_pr"
+}

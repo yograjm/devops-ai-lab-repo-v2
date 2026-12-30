@@ -1,0 +1,14 @@
+{
+  "deployment": "stay-digest-service",
+  "namespace": "breezewood",
+  "replicasDesired": 2,
+  "replicasAvailable": 2,
+  "resources": { "cpuLimit": "500m", "memoryLimit": "256Mi" },
+  "env": { "DIGEST_FEATURE_FLAG_INCLUDE_RATES": "false" },
+  "pods": [
+    { "name": "stay-digest-service-0", "phase": "Running", "ready": true },
+    { "name": "stay-digest-service-1", "phase": "Running", "ready": true }
+  ],
+  "observedAt": "2026-12-10T09:00:00+05:30",
+  "source": "file fallback -- not a real cluster read, see live-state/source.json"
+}
